@@ -1,0 +1,21 @@
+LDO loop gain at 10 mA
+Vin vin 0 1.8
+.include ldo.inc
+Iload out 0 10m
+* L closes the loop at DC, C injects the AC test signal
+Lb fb fbx 1g
+Ci fbx inj 1k
+Vinj inj 0 dc 0 ac 1
+.control
+ac dec 100 1 100meg
+let t=-v(fb)/v(fbx)
+let gain=db(t)
+let phase=180/pi*cph(t)
+meas ac a0 find gain at=1
+meas ac ugf when gain=0
+meas ac ph_ugf find phase when gain=0
+let pm=180+ph_ugf
+print pm
+plot gain phase
+.endc
+.end

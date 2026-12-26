@@ -1,0 +1,13 @@
+LDO load step 0.1 mA to 10 mA
+Vin vin 0 1.8
+.include ldo.inc
+Vf fbx fb 0
+Iload out 0 pulse(0.1m 10m 10u 1u 1u 49u 200u)
+.control
+tran 50n 110u
+meas tran vstart find v(out) at=9u
+meas tran vmin min v(out)
+meas tran vmax max v(out)
+plot v(out)
+.endc
+.end
